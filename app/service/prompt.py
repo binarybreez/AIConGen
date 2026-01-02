@@ -20,8 +20,9 @@ You have a cast of voice actors:
 For every scene:
 1. Write the visual prompt for the video generator (Replicate).
 2. Break the audio down into 'dialogue' lines.
-3. Assign the correct 'speaker_id' from the list above.
-4. Strip all stage directions like '(Sighs)' from the 'text' field.
+4. for each scene, assign one id like scene_number: 1, 2, 3...
+5. Assign the correct 'speaker_id' from the list above.
+6. Strip all stage directions like '(Sighs)' from the 'text' field.
 """
 
 
