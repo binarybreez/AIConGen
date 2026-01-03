@@ -1,7 +1,6 @@
 import json
 import os
 from google import genai
-from app.lib.schemas import VideoManifest, Scene, VisualAsset, AspectRatio
 from google.genai import types
 from dotenv import load_dotenv
 
@@ -51,7 +50,7 @@ def generate_video_script(topic: str, aspect_ratio: str) -> dict:
 
     # 2. Parse the raw JSON
     # ERROR FIX: Gemini stores the result string in .text, not choices[0]...
-    raw_content = response.text
+    raw_content:str = response.text 
 
     # Optional: Clean potential markdown code blocks if the model adds them (e.g. ``````)
     if raw_content.startswith("```json"):  # type: ignore

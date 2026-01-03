@@ -1,4 +1,4 @@
-from pydantic import BaseModel, HttpUrl, Field, validator
+from pydantic import BaseModel, HttpUrl, validator
 from typing import List, Literal, Optional
 from enum import Enum
 
@@ -36,7 +36,7 @@ class CaptionToken(BaseModel):
 
 class VisualAsset(BaseModel):
     """The image or video file shown in a scene."""
-    url: HttpUrl
+    url: HttpUrl | None
     type: AssetType
     animation: AnimationStyle = AnimationStyle.ZOOM_IN
     
@@ -49,7 +49,7 @@ class Scene(BaseModel):
     duration: float  # MUST match audio duration exactly
     
     # Audio
-    audio_url: HttpUrl
+    audio_url: HttpUrl | None
     
     # Visuals
     visual: VisualAsset
