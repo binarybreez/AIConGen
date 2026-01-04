@@ -58,7 +58,11 @@ PEXEL_KEY=your_pexels_api_key
 ### Option 1: Using Docker Compose (Recommended)
 
 ```bash
-docker-compose up
+# To build 
+docker-compose up --build
+
+# To run
+docker-compose up 
 ```
 
 ### Option 2: Direct Python Execution
