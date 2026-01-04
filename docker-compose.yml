@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  fastapi:
+    # Build from the current directory
+    build: .
+    container_name: AiConGen_Server
+    
+    ports:
+      - "8000:8000"
+    
+    # Hot Reload: Sync current folder (.) to /code container folder
+    volumes:
+      - .:/code
+    
+    env_file:
+      - .env
+    
+    # Reload flag is essential for dev
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload

@@ -111,12 +111,13 @@ def generate_audio_with_captions(
 
 
 def generate_video_clip(prompt: str, aspect_ratio: str):
+    
     vid = [
         "https://videos.pexels.com/video-files/35426603/15010092_360_640_30fps.mp4",
         "https://videos.pexels.com/video-files/35070918/14855915_360_640_50fps.mp4",
         "https://videos.pexels.com/video-files/35457955/15022310_360_640_30fps.mp4",
         "https://videos.pexels.com/video-files/35037589/14842033_360_640_30fps.mp4",
     ]
-    print(f"log from generate_video_clip() {prompt} {aspect_ratio}")
     num = random.randint(0, 3)
+    print(f"log from generate_video_clip() {prompt} {aspect_ratio} {num}")
     return vid[num]
